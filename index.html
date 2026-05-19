@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华疆印记：抗战时期英国作家在华足迹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #3d3d3d;
+            --accent: #c41e3a;        /* 红色强调 */
+            --accent-hover: #dc143c;
+            --background: #0a0a0a;
+            --surface: #141414;
+            --text-light: #e8e8e8;
+            --text-muted: #888888;
+            --border: rgba(196, 30, 58, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--background);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ==================== Hero Section ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 1937年中国地图背景 */
+        .china-map {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1200px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .china-map svg {
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%);
+        }
+
+        .china-map svg path {
+            fill: #666;
+        }
+
+        /* 老照片轮播 */
+        .photo-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .carousel-slide.active {
+            opacity: 0.35;
+        }
+
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13,13,13,0.4) 0%, rgba(13,13,13,0.6) 100%);
+        }
+
+        /* 渐变遮罩 */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(13,13,13,0.3) 0%,
+                rgba(13,13,13,0.5) 50%,
+                rgba(13,13,13,0.95) 100%
+            );
+            z-index: 2;
+        }
+
+        /* Hero 内容 */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+            .hero-badge {
+                display: inline-block;
+                padding: 0.5rem 1.5rem;
+                border: 1px solid var(--accent);
+                color: var(--accent);
+                font-size: 0.85rem;
+                letter-spacing: 2px;
+                margin-bottom: 2rem;
+                font-family: 'Playfair Display', serif;
+                background: rgba(196, 30, 58, 0.1);
+            }
+
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 2;
+        }
+
+        /* 按钮组 */
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.2);
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* 轮播指示器 */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 15;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(201, 169, 98, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+            .carousel-dot.active {
+                background: var(--accent);
+                transform: scale(1.2);
+            }
+
+            .carousel-dot:hover {
+                background: var(--accent-hover);
+            }
+
+            /* 按钮 */
+            .btn {
+                border: 1px solid var(--accent);
+                color: var(--accent);
+            }
+
+            .btn:hover {
+                background: var(--accent);
+                color: var(--text-light);
+            }
+
+            .btn::before {
+                background: var(--accent);
+            }
+
+            .btn:hover {
+                box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+            }
+
+        /* 向下滚动提示 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-hint svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        /* ==================== Map Section ==================== */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 足迹地图 */
+        #map {
+            background: var(--surface);
+            border-radius: 4px;
+            padding: 3rem;
+            border-top: 3px solid var(--accent);
+            position: relative;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 60%;
+            background: linear-gradient(135deg, rgba(20,20,20,0.8) 0%, rgba(20,20,20,0.9) 100%);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .map-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            opacity: 0.2;
+        }
+
+        .map-svg path {
+            fill: #888;
+            filter: grayscale(100%);
+        }
+
+        /* 城市标记 */
+        .city-markers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .city-marker {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .city-marker:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .city-marker:hover .marker-dot {
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.6);
+        }
+
+        .city-marker:hover .marker-info {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .marker-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--text-light);
+            box-shadow: 0 0 10px rgba(196, 30, 58, 0.4);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .marker-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+            white-space: nowrap;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .marker-info {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .marker-info h4 {
+            color: var(--accent);
+            font-family: 'Noto Serif SC', serif;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .marker-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* 作家卡片网格 */
+        .writers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .writer-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .writer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .writer-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .writer-card:hover::before {
+            opacity: 1;
+        }
+
+        .writer-index {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+        }
+
+        .writer-card h4 {
+            color: var(--text-light);
+            font-family: 'Noto Serif SC', serif;
+            margin-bottom: 0.3rem;
+            font-size: 1.3rem;
+        }
+
+        .writer-en {
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .writer-years {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .writer-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ==================== Project Section ==================== */
+        #project {
+            background: linear-gradient(180deg, var(--background) 0%, var(--surface) 50%, var(--background) 100%);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-intro {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.5);
+            border-left: 3px solid var(--accent);
+        }
+
+        .project-intro h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-intro p {
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 1rem;
+        }
+
+        .project-achievements {
+            padding: 2rem;
+            background: rgba(26, 26, 26, 0.5);
+            border-left: 3px solid var(--accent);
+        }
+
+        .project-achievements h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .achievement-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(196, 30, 58, 0.1);
+            border: 1px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .achievement-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+        }
+
+        .achievement-content h4 {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .achievement-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== Footer ==================== */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer .institution {
+            color: var(--accent);
+            font-family: 'Noto Serif SC', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            #map {
+                padding: 1.5rem;
+            }
+
+            .map-container {
+                padding-bottom: 80%;
+            }
+
+            .marker-info {
+                min-width: 160px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 淡入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <!-- 1937年中国地图背景 -->
+        <div class="china-map">
+            <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#555" d="M480,120 L520,100 L540,130 L530,160 L500,170 L470,150 L480,120 M460,180 L490,170 L510,200 L500,240 L470,260 L440,230 L450,200 L460,180 M400,200 L440,190 L460,220 L450,260 L420,280 L390,250 L395,220 L400,200 M380,280 L420,270 L450,300 L440,340 L400,360 L360,330 L365,300 L380,280 M340,320 L380,310 L400,350 L380,390 L340,380 L320,340 L330,320 L340,320 M300,300 L340,290 L360,330 L340,370 L300,360 L280,320 L290,300 L300,300 M260,320 L300,310 L320,350 L300,390 L260,380 L240,340 L250,320 L260,320 M220,280 L260,270 L280,310 L260,350 L220,340 L200,300 L210,280 L220,280 M180,240 L220,230 L240,270 L220,310 L180,300 L160,260 L170,240 L180,240 M140,200 L180,190 L200,230 L180,270 L140,260 L120,220 L130,200 L140,200 M100,160 L140,150 L160,190 L140,230 L100,220 L80,180 L90,160 L100,160 M60,120 L100,110 L120,150 L100,190 L60,180 L40,140 L50,120 L60,120 M420,140 L440,120 L470,140 L460,170 L430,180 L420,160 L420,140"/>
+            </svg>
+        </div>
+
+        <!-- 老照片轮播 -->
+        <div class="photo-carousel">
+            <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1920&q=80')"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1920&q=80')"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=1920&q=80')"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1543085197-97e0e2a2c1f7?w=1920&q=80')"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1920&q=80')"></div>
+        </div>
+
+        <!-- 渐变遮罩 -->
+        <div class="hero-overlay"></div>
+
+        <!-- Hero 内容 -->
+        <div class="hero-content">
+            <div class="hero-badge">NANJING UNIVERSITY</div>
+            <h1 class="hero-title">华疆印记：抗战时期英国作家在华足迹</h1>
+            <p class="hero-subtitle">Hua Jiang Yin Ji: British Writers in Wartime China</p>
+            <p class="hero-description">
+                基于南京大学外国语学院"英国作家的中国抗战书写研究"大创项目。<br>
+                追溯1937-1945年间，英国作家在中国战火中的见闻与书写，<br>
+                还原那段跨越国界的战争记忆与文学见证。
+            </p>
+            <div class="hero-buttons">
+                <a href="#map" class="btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    探索足迹地图
+                </a>
+            </div>
+        </div>
+
+        <!-- 轮播指示器 -->
+        <div class="carousel-indicators">
+            <button class="carousel-dot active" data-index="0"></button>
+            <button class="carousel-dot" data-index="1"></button>
+            <button class="carousel-dot" data-index="2"></button>
+            <button class="carousel-dot" data-index="3"></button>
+            <button class="carousel-dot" data-index="4"></button>
+        </div>
+
+        <!-- 滚动提示 -->
+        <div class="scroll-hint">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 足迹地图模块 -->
+    <section class="section" id="map">
+        <div class="section-header fade-in">
+            <h2 class="section-title">英国作家在华足迹</h2>
+            <p class="section-subtitle">British Writers' Footprints in China 1937-1945</p>
+        </div>
+
+        <div class="map-container fade-in">
+            <!-- 简化中国地图 -->
+            <svg class="map-svg" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#555" d="M480,120 L520,100 L540,130 L530,160 L500,170 L470,150 L480,120 M460,180 L490,170 L510,200 L500,240 L470,260 L440,230 L450,200 L460,180 M400,200 L440,190 L460,220 L450,260 L420,280 L390,250 L395,220 L400,200 M380,280 L420,270 L450,300 L440,340 L400,360 L360,330 L365,300 L380,280 M340,320 L380,310 L400,350 L380,390 L340,380 L320,340 L330,320 L340,320 M300,300 L340,290 L360,330 L340,370 L300,360 L280,320 L290,300 L300,300 M260,320 L300,310 L320,350 L300,390 L260,380 L240,340 L250,320 L260,320 M220,280 L260,270 L280,310 L260,350 L220,340 L200,300 L210,280 L220,280 M180,240 L220,230 L240,270 L220,310 L180,300 L160,260 L170,240 L180,240 M140,200 L180,190 L200,230 L180,270 L140,260 L120,220 L130,200 L140,200 M100,160 L140,150 L160,190 L140,230 L100,220 L80,180 L90,160 L100,160 M60,120 L100,110 L120,150 L100,190 L60,180 L40,140 L50,120 L60,120 M420,140 L440,120 L470,140 L460,170 L430,180 L420,160 L420,140"/>
+            </svg>
+
+            <!-- 城市标记 -->
+            <div class="city-markers">
+                <div class="city-marker" style="left: 72%; top: 35%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">北平</span>
+                    <div class="marker-info">
+                        <h4>北平 (北京)</h4>
+                        <p>燕卜荪1931年曾在此求学，后于1939年重返华北</p>
+                    </div>
+                </div>
+                <div class="city-marker" style="left: 65%; top: 50%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">上海</span>
+                    <div class="marker-info">
+                        <h4>上海</h4>
+                        <p>詹姆斯·贝特兰1937年采访淞沪会战，见证战争爆发</p>
+                    </div>
+                </div>
+                <div class="city-marker" style="left: 55%; top: 55%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">南京</span>
+                    <div class="marker-info">
+                        <h4>南京</h4>
+                        <p>罗伯特·白英1938年访问南京，记录战争创伤</p>
+                    </div>
+                </div>
+                <div class="city-marker" style="left: 50%; top: 68%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">武汉</span>
+                    <div class="marker-info">
+                        <h4>武汉</h4>
+                        <p>1938年奥登与衣修伍德访问战时首都</p>
+                    </div>
+                </div>
+                <div class="city-marker" style="left: 40%; top: 75%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">长沙</span>
+                    <div class="marker-info">
+                        <h4>长沙</h4>
+                        <p>燕卜荪1939年任教于西南联大，辗转至此</p>
+                    </div>
+                </div>
+                <div class="city-marker" style="left: 35%; top: 60%;">
+                    <div class="marker-dot"></div>
+                    <span class="marker-label">重庆</span>
+                    <div class="marker-info">
+                        <h4>重庆</h4>
+                        <p>奥登等人访问战时陪都，记录大轰炸下的城市</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心作家卡片 -->
+        <div class="writers-grid">
+            <div class="writer-card fade-in">
+                <div class="writer-index">01</div>
+                <h4>W.H. 奥登</h4>
+                <p class="writer-en">W.H. Auden</p>
+                <p class="writer-years">1907-1973</p>
+                <p class="writer-desc">英国诗人、剧作家。1938年与衣修伍德访华，创作《战地行》记录中国抗战，其诗作被誉为"最伟大的英语诗歌之一"</p>
+            </div>
+            <div class="writer-card fade-in">
+                <div class="writer-index">02</div>
+                <h4>罗伯特·白英</h4>
+                <p class="writer-en">Robert Payne</p>
+                <p class="writer-years">1911-1984</p>
+                <p class="writer-desc">英国作家、历史学家。抗战期间在华记者，采访过毛泽东等中共领导人，著有《毛泽东：中国共产党的崛起》等</p>
+            </div>
+            <div class="writer-card fade-in">
+                <div class="writer-index">03</div>
+                <h4>威廉·燕卜荪</h4>
+                <p class="writer-en">William Empson</p>
+                <p class="writer-years">1906-1984</p>
+                <p class="writer-desc">英国诗人、批评家。1939年来华，在西南联大任教，创作《荒原》中文译本，翻译和研究中国古典诗歌</p>
+            </div>
+            <div class="writer-card fade-in">
+                <div class="writer-index">04</div>
+                <h4>詹姆斯·贝特兰</h4>
+                <p class="writer-en">James Bertram</p>
+                <p class="writer-years">1910-1994</p>
+                <p class="writer-desc">新西兰出生的英国记者。1937年采访淞沪会战，访问八路军总部，著有《华北的战争》记录中国抗战真实状况</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="institution">南京大学外国语学院</p>
+        <p>英国作家的中国抗战书写研究 · 大创项目</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">© 2026 华疆印记 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // 照片轮播
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = index;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                startSlideshow();
+            });
+        });
+
+        startSlideshow();
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 滚动动画
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
