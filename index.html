@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华疆印记 · 抗战时期英国作家在华足迹</title>
+<meta name="description" content="南京大学外国语学院「英国作家的中国抗战书写研究」大创项目成果展示：1937—1945 年四位英国作家在中国的足迹地图与作家档案。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav-pill" aria-label="主导航">
+    <a class="brand" href="#home">
+      <span class="seal">华</span>
+      <span class="brand-text">华疆印记<span class="brand-en">HUA JIANG YIN JI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">首页</a></li>
+      <li><a href="#about">项目概况</a></li>
+      <li><a href="#map">足迹地图</a></li>
+      <li><a href="#archive">作家档案</a></li>
+    </ul>
+    <div class="nav-meta"><span class="nav-era">1937 — 1945</span><a href="#map" class="nav-cta">探索地图</a></div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main class="page-shell">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-map" id="heroMap" aria-hidden="true"></div>
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span class="kicker-line"></span>NANJING UNIVERSITY · SCHOOL OF FOREIGN STUDIES</p>
+      <h1 class="hero-title"><span>华疆</span><em>印记</em></h1>
+      <h2 class="hero-sub">抗战时期英国作家在华足迹</h2>
+      <p class="hero-en">British Writers in Wartime China, 1937—1945</p>
+      <p class="hero-desc">基于南京大学外国语学院「英国作家的中国抗战书写研究」大创项目。追溯四位英国作家在中国战火中的见闻与书写，还原那段跨越国界的战争记忆与文学见证。</p>
+      <div class="hero-actions">
+        <a href="#map" class="btn btn-primary">探索足迹地图 <span class="btn-arrow">→</span></a>
+        <a href="#about" class="btn btn-ghost">了解项目背景</a>
+      </div>
+      <div class="hero-scroll"><span class="scroll-line"></span>向下滚动，走进一九三七</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-stack" id="photoStack">
+        <figure class="stack-photo is-active" data-index="0"><img src="assets/img/scene-shanghai.jpg" alt="1937 年上海战时街景示意影像"><figcaption>上海 · 1937</figcaption></figure>
+        <figure class="stack-photo" data-index="1"><img src="assets/img/scene-beiping.jpg" alt="1930 年代北平城门示意影像"><figcaption>北平 · 1937</figcaption></figure>
+        <figure class="stack-photo" data-index="2"><img src="assets/img/scene-chongqing.jpg" alt="战时陪都重庆示意影像"><figcaption>重庆 · 1938</figcaption></figure>
+        <figure class="stack-photo" data-index="3"><img src="assets/img/scene-kunming.jpg" alt="西南联大昆明校园示意影像"><figcaption>昆明 · 1939</figcaption></figure>
+      </div>
+      <div class="stack-dots" id="stackDots" role="tablist" aria-label="历史影像轮播">
+        <button class="dot is-active" data-dot="0"></button><button class="dot" data-dot="1"></button><button class="dot" data-dot="2"></button><button class="dot" data-dot="3"></button>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span class="stamp-yr">1937</span><span class="stamp-txt">烽火<br>纪行</span></div>
+    </div>
+  </div>
+  <div class="hero-mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0,190 C120,150 200,205 330,165 C450,130 520,190 640,150 C760,110 850,175 980,140 C1110,105 1210,170 1330,145 C1390,132 1420,150 1440,140 L1440,260 L0,260 Z" fill="rgba(22,50,79,.055)"/><path d="M0,220 C140,190 240,230 380,200 C520,170 610,220 760,195 C900,170 1000,215 1140,190 C1270,165 1360,205 1440,185 L1440,260 L0,260 Z" fill="rgba(178,58,46,.05)"/></svg>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>1937 · 淞沪会战</span><i>✳</i><span>北平 · 上海 · 南京</span><i>✳</i><span>1938 · 战时武汉</span><i>✳</i><span>西南联大 · 昆明</span><i>✳</i><span>重庆大轰炸</span><i>✳</i><span>跨越国界的文学见证</span><i>✳</i>
+    <span>1937 · 淞沪会战</span><i>✳</i><span>北平 · 上海 · 南京</span><i>✳</i><span>1938 · 战时武汉</span><i>✳</i><span>西南联大 · 昆明</span><i>✳</i><span>重庆大轰炸</span><i>✳</i><span>跨越国界的文学见证</span><i>✳</i>
+  </div>
+</div>
+
+<!-- ============ ABOUT / PROJECT ============ -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker"><span class="kicker-line"></span>THE PROJECT · 项目概况</p>
+      <h2 class="section-title">以文学为证，<em>重走</em>一段共同记忆</h2>
+      <p class="section-lead">1937 至 1945 年间，奥登、白英、燕卜荪、贝特兰先后来到中国。他们以诗人、记者与学者的身份，把战火中的城市写进英语文学，也把一个民族的抵抗写进世界的视野。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-rail">
+        <span class="rail-v">战争记忆与文学见证</span>
+        <span class="rail-num">1937<br>—<br>1945</span>
+      </div>
+      <div class="about-body">
+        <p class="scrub-text">当炮火落在一座座城市，文字成为另一种形式的抵抗。四位英国作家的书信、报道、诗行与译稿，既记录了轰炸下的日常，也记录了中国知识分子的从容。本项目以足迹地图为经、以作品文本为纬，把这些散落在档案里的中国叙述重新连缀起来。</p>
+        <div class="about-notes">
+          <div class="note-card reveal"><span class="note-no">壹</span><h3>史料梳理</h3><p>系统整理四位作家的在华行程、作品版本与城市书写，建立可检索的时空数据。</p></div>
+          <div class="note-card reveal"><span class="note-no">贰</span><h3>文本细读</h3><p>对照英文原著与中文史料，辨析异域视角中的中国形象与抗战叙事。</p></div>
+          <div class="note-card reveal"><span class="note-no">叁</span><h3>成果传播</h3><p>通过专题网站、学术研讨与成果展示，向公众讲述战时英国作家的中国叙述。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITER CARDS · BENTO ============ -->
+<section class="section writers-section" id="writers">
+  <div class="container">
+    <div class="section-head split-head reveal">
+      <div><p class="kicker"><span class="kicker-line"></span>THE FOUR WITNESSES · 核心作家</p><h2 class="section-title">四位执笔的<em>见证者</em></h2></div>
+      <p class="section-side">点击任意卡片，进入该作家的完整档案，查看在华时间轴、代表作品与历史影像。</p>
+    </div>
+    <div class="writers-grid" id="writersGrid"><!-- JS 填充 --></div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE MAP ============ -->
+<section class="section map-section" id="map">
+  <div class="container">
+    <div class="section-head split-head reveal">
+      <div><p class="kicker"><span class="kicker-line"></span>INTERACTIVE ATLAS · 交互足迹地图</p><h2 class="section-title">在<em>中国地图</em>上，读出八年</h2></div>
+      <p class="section-side">以精细省界地图为底图，四种颜色区分四位作家；标记大小对应停留时长。拖动时间轴、筛选作家、或点击「重走旅程」。</p>
+    </div>
+
+    <div class="map-controls">
+      <div class="filter-group" id="filterGroup"><span class="control-label">作家筛选</span><div class="chips" id="writerChips"><!-- JS 填充 --></div></div>
+      <div class="control-actions">
+        <button class="mini-btn" id="selectAll">全选</button>
+        <button class="mini-btn" id="clearAll">全部清除</button>
+        <button class="mini-btn mini-accent" id="journeyBtn">重走旅程</button>
+      </div>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-panel">
+        <div class="map-frame">
+          <div id="mainMap" class="main-map"></div>
+          <div class="map-corner tl">中国全图 · 精细省界示意</div>
+          <div class="map-corner tr">拖动缩放 · 点击查看</div>
+          <div class="journey-hud" id="journeyHud" hidden><span class="hud-step" id="hudStep"></span><span class="hud-title" id="hudTitle"></span><span class="hud-desc" id="hudDesc"></span></div>
+          <div class="map-empty" id="mapEmpty" hidden>未选择作家 · 点击「全选」或使用筛选按钮</div>
+        </div>
+        <div class="map-legend" id="mapLegend"><span class="legend-tip">标记越大，停留越久</span></div>
+      </div>
+
+      <aside class="detail-panel" id="detailPanel">
+        <div class="detail-default" id="detailDefault">
+          <span class="detail-ornament">地</span>
+          <h3>一座城市，一段见证</h3>
+          <p>点击地图上的彩色标记，展开作家在该城市的具体经历、作品片段摘录、历史影像，以及作品中对这座城市的描写原文。</p>
+          <div class="detail-citylist" id="cityList"></div>
+        </div>
+        <div class="detail-content" id="detailContent" hidden></div>
+      </aside>
+    </div>
+
+    <!-- 时间轴控制器 -->
+    <div class="timeline-bar">
+      <div class="timeline-head">
+        <div class="timeline-title"><span class="tl-icon">时</span><div><h3>时间轴控制器</h3><p>拖动滑块，仅显示对应年份的足迹</p></div></div>
+        <div class="year-display" id="yearDisplay">全时段 <span>1937 — 1945</span></div>
+      </div>
+      <div class="timeline-main">
+        <button class="tl-btn play" id="playBtn" aria-label="播放">▶</button>
+        <button class="tl-btn" id="pauseBtn" aria-label="暂停">Ⅱ</button>
+        <button class="tl-btn" id="stopBtn" aria-label="停止">■</button>
+        <div class="slider-wrap">
+          <input type="range" id="yearSlider" min="1937" max="1945" step="1" value="1937" aria-label="年份选择">
+          <div class="ticks" id="yearTicks"></div>
+        </div>
+        <button class="tl-btn wide" id="allYears">全时段</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITER ARCHIVE ============ -->
+<section class="section archive-section" id="archive">
+  <div class="container">
+    <div class="section-head split-head reveal">
+      <div><p class="kicker"><span class="kicker-line"></span>THE ARCHIVE · 作家档案库</p><h2 class="section-title">四份档案，<em>四种</em>中国叙述</h2></div>
+      <p class="section-side">时间轴节点可直接跳转至足迹地图中的对应城市；影像集可点击放大查看。</p>
+    </div>
+    <div class="archive-tabs" id="archiveTabs" role="tablist"><!-- JS 填充 --></div>
+    <div class="archive-body" id="archiveBody"><!-- JS 填充 --></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="footer-brand"><span class="seal">华</span><div><b>华疆印记</b><small>HUA JIANG YIN JI</small></div></div>
+      <p class="footer-ttl">南京大学外国语学院<br>「英国作家的中国抗战书写研究」大创项目</p>
+      <p class="footer-line">项目团队：外国语学院本科生研究小组<br>指导教师：外国语学院项目指导组<br>成果年份：2026</p>
+    </div>
+    <div class="footer-col footer-center">
+      <div class="qr-box"><div class="qr-seal" aria-hidden="true"><span>烽</span><span>火</span><span>笔</span><span>谈</span></div><span>公众号<br>「烽火笔谈」</span></div>
+      <p class="footer-mail">联系邮箱<br><a href="mailto:huajiangyinji@nju.edu.cn">huajiangyinji@nju.edu.cn</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>友情链接</h4>
+      <ul class="footer-links">
+        <li><a href="https://www.nju.edu.cn" target="_blank" rel="noopener">南京大学官网</a></li>
+        <li><a href="https://sfs.nju.edu.cn" target="_blank" rel="noopener">外国语学院官网</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 华疆印记 · All Rights Reserved<br>页面历史影像与人物肖像为 AI 生成的示意图像，仅用于版面演示，非真实史料照片。</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>WAR MEMORY · LITERARY TESTIMONY · CROSS-BORDER WITNESS</span><button id="backTop" class="back-top">回到顶部 ↑</button></div>
+</footer>
+
+</main>
+
+<!-- 影像放大 -->
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" id="lbClose" aria-label="关闭">×</button><img id="lbImg" src="" alt=""><p id="lbCap"></p></div>
+
+<script src="assets/js/echarts.min.js"></script>
+<script src="assets/js/china-geo.js"></script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
