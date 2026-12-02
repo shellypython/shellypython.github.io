@@ -272,7 +272,7 @@ ul{list-style:none}
 .vt-item h4{font-family:var(--serif);font-size:17px;margin:3px 0 6px}
 .vt-item p{font-size:13.5px;line-height:1.9;color:var(--ink-2)}
 .vt-jump{font-size:11.5px;color:var(--teal);margin-top:7px;display:inline-block;letter-spacing:.06em;border-bottom:1px solid var(--teal);padding-bottom:2px}
-.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.works-grid{display:grid;grid-template-columns:1fr;gap:22px}
 .work-card{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:22px;display:grid;grid-template-columns:110px 1fr;gap:22px;transition:box-shadow .4s,transform .4s}
 .work-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
 .book-cover{height:160px;border-radius:2px;box-shadow:4px 6px 16px rgba(22,50,79,.22);padding:14px 10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
