@@ -22,7 +22,7 @@
     selected: null,
     focus: null,
     view: { zoom: null, center: null },
-    archiveId: 'auden'
+    archiveId: 'bertram'
   };
 
   let mainChart = null;
@@ -76,7 +76,9 @@
       const seq = fps.filter(fp => fp.writer === w.id);
       const pairs = [];
       for (let i = 0; i < seq.length - 1; i++) {
-        pairs.push({ coords: [coordOf(seq[i].city), coordOf(seq[i + 1].city)] });
+        const a = coordOf(seq[i].city), b = coordOf(seq[i + 1].city);
+        if (a[0] === b[0] && a[1] === b[1]) continue;
+        pairs.push({ coords: [a, b] });
       }
       return {
         name: '路线-' + w.id,
@@ -191,7 +193,7 @@
 
     /* 首页背景：淡线中国地图 + 光点 */
     heroChart = echarts.init($('#heroMap'), null, { renderer: 'canvas' });
-    const heroCities = ['北平','上海','南京','武汉','长沙','重庆','昆明','中国香港'];
+    const heroCities = ['北平','西安','延安','上海','武汉','广州','长沙','重庆','昆明','中国香港'];
     heroChart.setOption({
       backgroundColor: 'transparent',
       geo: {
@@ -231,7 +233,7 @@
   /* ---------------- WRITER CARDS ---------------- */
   function renderWriterCards() {
     const grid = $('#writersGrid');
-    const order = ['auden','payne','empson','bertram'];
+    const order = ['bertram','empson','auden','payne'];
     grid.innerHTML = order.map((id, i) => {
       const w = writerOf(id);
       const cls = ['wc-a','wc-b','wc-c','wc-d'][i];
@@ -243,7 +245,6 @@
           '<h3 class="wc-name">' + esc(w.name) + '</h3>' +
           '<p class="wc-en">' + esc(w.en) + '</p>' +
           '<p class="wc-meta">在华时间 ' + esc(w.cnTime) + ' · ' + esc(w.role) + '</p>' +
-          '<p class="wc-quote">' + esc(w.quote) + '</p>' +
           '<span class="wc-link">进入作家档案 <span>→</span></span>' +
         '</div></article>';
     }).join('');
@@ -287,18 +288,12 @@
       '<span class="dc-period">' + esc(fp.period) + ' · 停留约 ' + fp.months + ' 个月</span></div>' +
       '<h3 class="dc-city">' + esc(fp.city) + '</h3>' +
       '<p class="dc-en">' + esc(CITIES[fp.city].en) + '</p>' +
-      '<div class="dc-photos">' + fp.photos.map(p =>
-        '<img src="' + IMG + p + '" alt="' + esc(fp.city) + ' 相关历史影像（示意）" data-lb="' + IMG + p + '" data-cap="' + esc(fp.city + ' · 历史影像（示意）') + '">'
-      ).join('') + '</div>' +
       '<div class="dc-block"><span class="dc-label">作家在该城市的经历</span><p>' + esc(fp.event) + '</p></div>' +
-      '<div class="dc-block"><span class="dc-label">相关作品片段摘录</span><div class="dc-quote">' + esc(fp.excerpt) + '</div></div>' +
-      '<div class="dc-block"><span class="dc-label">作品中对该城市的描写原文</span><div class="dc-original">' + esc(fp.cityText) + '</div></div>' +
       '<a class="dc-link" href="#archive" data-writer-link="' + w.id + '">查看 ' + esc(w.name) + ' 完整档案 →</a>';
     $('#dcBack').addEventListener('click', () => {
       state.selected = null; box.hidden = true; $('#detailDefault').hidden = false; renderMap();
     });
     $$('[data-writer-link]', box).forEach(a => a.addEventListener('click', () => openArchive(a.dataset.writerLink)));
-    $$('[data-lb]', box).forEach(img => img.addEventListener('click', () => openLightbox(img.dataset.lb, img.dataset.cap)));
     renderMap();
   }
 
@@ -306,17 +301,17 @@
   function initTimeline() {
     const slider = $('#yearSlider');
     const ticks = $('#yearTicks');
-    ticks.innerHTML = Array.from({length: 9}, (_, i) => '<span data-year="' + (1937 + i) + '">' + (1937 + i) + '</span>').join('');
+    ticks.innerHTML = Array.from({length: 11}, (_, i) => '<span data-year="' + (1936 + i) + '">' + (1936 + i) + '</span>').join('');
 
     const paint = () => {
       const v = Number(slider.value);
-      slider.style.setProperty('--p', ((v - 1937) / 8 * 100) + '%');
+      slider.style.setProperty('--p', ((v - 1936) / 10 * 100) + '%');
       $$('#yearTicks span').forEach(s => s.classList.toggle('active', state.year !== 'all' && Number(s.dataset.year) === Number(state.year)));
     };
     const setYear = y => {
       state.year = y;
       $('#yearDisplay').innerHTML = y === 'all'
-        ? '全时段 <span>1937 — 1945</span>'
+        ? '全时段 <span>1936 — 1946</span>'
         : '显示 <span>' + y + ' 年</span>';
       paint(); renderMap();
     };
@@ -327,16 +322,16 @@
       stopJourney();
       if (state.playing) return;
       state.playing = true;
-      let y = 1937;
+      let y = 1936;
       slider.value = y; setYear(y);
       state.playTimer = setInterval(() => {
         y++;
-        if (y > 1945) y = 1937;
+        if (y > 1946) y = 1936;
         slider.value = y; setYear(y);
       }, 1700);
     });
     $('#pauseBtn').addEventListener('click', stopPlay);
-    $('#stopBtn').addEventListener('click', () => { stopPlay(); slider.value = 1937; setYear('all'); });
+    $('#stopBtn').addEventListener('click', () => { stopPlay(); slider.value = 1936; setYear('all'); });
     $('#allYears').addEventListener('click', () => {
       stopPlay(); state.focus = null; state.view = { zoom: null, center: null }; setYear('all');
     });
@@ -354,7 +349,7 @@
     stopPlay();
     state.focus = null;
     state.year = 'all';
-    $('#yearDisplay').innerHTML = '重走旅程 <span>1937 — 1945</span>';
+    $('#yearDisplay').innerHTML = '重走旅程 <span>1936 — 1946</span>';
     $('#yearSlider').style.setProperty('--p', '0%');
     $$('#yearTicks span').forEach(s => s.classList.remove('active'));
     state.writers = new Set(WRITERS.map(w => w.id));
@@ -364,9 +359,9 @@
     state.journeyOverride = [];
     const hud = $('#journeyHud');
     hud.hidden = false;
-    $('#hudStep').textContent = '启程 · 1937';
-    $('#hudTitle').textContent = '自英国伦敦，跨海东来';
-    $('#hudDesc').textContent = '四位作家先后经海路抵达中国香港、上海，由此进入战火中的中国。';
+    $('#hudStep').textContent = '启程 · 1936';
+    $('#hudTitle').textContent = '跨越重洋，先后抵华';
+    $('#hudDesc').textContent = '1936 年起，贝特兰、燕卜荪、奥登、白英四位英国作家先后踏上中国的土地。';
     renderMap();
 
     let i = 0;
@@ -374,14 +369,14 @@
       if (i >= FOOTPRINTS.length) {
         clearInterval(state.journeyTimer);
         $('#hudStep').textContent = '旅程完成';
-        $('#hudTitle').textContent = '八年 · 十座城市 · 四种见证';
-        $('#hudDesc').textContent = '主要停留城市：昆明、重庆、上海、武汉、北平；旅程总时长 1937—1945 共 8 年。';
+        $('#hudTitle').textContent = '十一年 · 十一座城市 · 四种见证';
+        $('#hudDesc').textContent = '主要停留城市：昆明、重庆、长沙、北平、上海；旅程总时长 1936—1946。';
         state.journey = false;
         state.journeyOverride = null;
         renderMap();
         setTimeout(() => {
           hud.hidden = true;
-          $('#yearDisplay').innerHTML = '全时段 <span>1937 — 1945</span>';
+          $('#yearDisplay').innerHTML = '全时段 <span>1936 — 1946</span>';
         }, 6000);
         return;
       }
@@ -459,21 +454,13 @@
               '<div><span class="work-meta">' + esc(bk.year) + ' · ' + esc(bk.en) + '</span>' +
                 '<h4>' + esc(bk.title) + '</h4>' +
                 '<p>' + esc(bk.intro) + '</p>' +
-                '<p class="work-quote">' + esc(bk.core) + '</p>' +
                 '<p class="work-value">学术价值：' + esc(bk.value) + '</p>' +
               '</div></article>'
-          ).join('') + '</div>' +
-        '</div>' +
-        '<div>' +
-          '<h3 class="sub-head">历史影像集</h3>' +
-          '<div class="gallery-grid">' + w.gallery.map(g =>
-            '<div class="gallery-item" data-lb="' + g.src + '" data-cap="' + esc(g.cap) + '"><img src="' + g.src + '" alt="' + esc(g.cap) + '" loading="lazy"><span>' + esc(g.cap) + '</span></div>'
           ).join('') + '</div>' +
         '</div>' +
       '</div>';
 
     $$('.vt-item', $('#archiveBody')).forEach(item => item.addEventListener('click', () => jumpToCity(item.dataset.city, item.dataset.writer)));
-    $$('[data-lb]', $('#archiveBody')).forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lb, el.dataset.cap)));
   }
 
   function jumpToCity(city, writerId) {
@@ -481,23 +468,11 @@
     state.writers = new Set(WRITERS.map(w => w.id));
     renderChips();
     state.year = 'all';
-    $('#yearDisplay').innerHTML = '全时段 <span>1937 — 1945</span>';
+    $('#yearDisplay').innerHTML = '全时段 <span>1936 — 1946</span>';
     state.focus = coordOf(city);
     const fp = FOOTPRINTS.find(f => f.city === city && f.writer === writerId) || FOOTPRINTS.find(f => f.city === city);
     $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => { if (fp) showDetail(fp); }, 620);
-  }
-
-  /* ---------------- LIGHTBOX ---------------- */
-  function openLightbox(src, cap) {
-    $('#lbImg').src = src;
-    $('#lbCap').textContent = cap || '';
-    $('#lightbox').hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    $('#lightbox').hidden = true;
-    document.body.style.overflow = '';
   }
 
   /* ---------------- GSAP MOTION ---------------- */
@@ -542,14 +517,6 @@
         scrollTrigger: { trigger: scrub, start: 'top 80%', end: 'bottom 55%', scrub: true }
       });
     }
-
-    /* 影像进入视口时放大、离开时淡出 */
-    gsap.utils.toArray('.gallery-item img, .dc-photos img').forEach(img => {
-      gsap.fromTo(img, { scale: 0.86, opacity: 0.55 }, {
-        scale: 1, opacity: 1, duration: 1, ease: 'power2.out',
-        scrollTrigger: { trigger: img, start: 'top 92%', end: 'bottom 20%', scrub: false, toggleActions: 'play none none reverse' }
-      });
-    });
   }
 
   /* ---------------- MISC UI ---------------- */
@@ -561,9 +528,6 @@
       state.writers.clear(); stopJourney(); renderChips(); renderMap();
     });
     $('#journeyBtn').addEventListener('click', startJourney);
-    $('#lbClose').addEventListener('click', closeLightbox);
-    $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
     $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     const toggle = $('#navToggle');
